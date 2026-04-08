@@ -12,7 +12,7 @@ export default async function BlogPage() {
 
   return (
     <>
-      <h1>
+      <h1 className="text-[20px]">
         <span className="text-[#666]">&gt;</span> blog
       </h1>
 

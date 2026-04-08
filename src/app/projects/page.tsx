@@ -11,7 +11,7 @@ export default async function ProjectsPage() {
 
   return (
     <>
-      <h1>
+      <h1 className="text-[20px]">
         <span className="text-[#666]">&gt;</span> projects
       </h1>
 

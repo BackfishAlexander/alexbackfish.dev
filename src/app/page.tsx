@@ -6,7 +6,7 @@ export default async function Home() {
 
   return (
     <>
-      <h1>
+      <h1 className="text-[20px]">
         <span className="text-[#666]">&gt;</span> {profile.name.toLowerCase()}
       </h1>
 
