@@ -1,26 +1,84 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: var(--font-fira-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #000;
+  color: #ffd7af;
+  font-family: var(--font-fira-mono), monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  color: #ffd7af;
+}
+
+a {
+  color: #5fffff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+::selection {
+  background-color: rgba(135, 255, 135, 0.3);
+  color: #fff;
+}
+
+/* Terminal glow box */
+.terminal-box {
+  background-color: #111;
+  border: 1px solid #87ff8755;
+  box-shadow: 0 0 200px #87ff8734;
+  padding: 16px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 15px;
+}
+
+/* Table styles for projects/blog listings */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #87ff8755;
+  box-shadow: 0 0 200px #87ff8734;
+}
+
+th {
+  text-align: left;
+  color: #87ff87;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-bottom: 1px solid #87ff8755;
+}
+
+td {
+  padding: 8px 12px;
+}
+
+tr:nth-child(odd) td {
+  background-color: #131313;
+}
+
+tr:hover td {
+  background-color: #222;
+}
+
+/* Cursor blink */
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
 }
