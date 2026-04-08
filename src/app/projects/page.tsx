@@ -1,13 +1,30 @@
-import { getProjects } from "@/lib/data";
-import type { Metadata } from "next";
+"use client";
 
-export const metadata: Metadata = {
-  title: "projects — alexander backfish",
-  description: "A collection of projects by Alexander Backfish.",
-};
+import { useEffect, useState } from "react";
+import { getProjects } from "@/lib/store";
+import type { Project } from "@/lib/types";
 
-export default async function ProjectsPage() {
-  const projects = await getProjects();
+export default function ProjectsPage() {
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    getProjects().then((p) => {
+      setProjects(p);
+      setLoading(false);
+    });
+  }, []);
+
+  if (loading) {
+    return (
+      <>
+        <h1 className="text-[20px]">
+          <span className="text-[#666]">&gt;</span> projects
+        </h1>
+        <p className="mt-8 text-[#666]">loading...</p>
+      </>
+    );
+  }
 
   return (
     <>
@@ -15,9 +32,7 @@ export default async function ProjectsPage() {
         <span className="text-[#666]">&gt;</span> projects
       </h1>
 
-      <p className="mt-5 max-w-[620px]">
-        Things I&apos;ve built.
-      </p>
+      <p className="mt-5 max-w-[620px]">Things I&apos;ve built.</p>
 
       {projects.length > 0 ? (
         <table className="mt-8">
@@ -32,11 +47,11 @@ export default async function ProjectsPage() {
           <tbody>
             {projects.map((project) => (
               <tr key={project.id}>
-                <td className="text-[#87ff87] whitespace-nowrap">
+                <td className="whitespace-nowrap text-[#87ff87]">
                   {project.title}
                 </td>
                 <td className="text-[#ff87af]">{project.description}</td>
-                <td className="text-[#666] whitespace-nowrap">
+                <td className="whitespace-nowrap text-[#666]">
                   {project.technologies.join(", ")}
                 </td>
                 <td className="whitespace-nowrap">

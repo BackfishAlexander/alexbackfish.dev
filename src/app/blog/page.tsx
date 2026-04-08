@@ -1,14 +1,31 @@
-import { getBlogPosts } from "@/lib/data";
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import type { Metadata } from "next";
+import { getBlogPosts } from "@/lib/store";
+import type { BlogPost } from "@/lib/types";
 
-export const metadata: Metadata = {
-  title: "blog — alexander backfish",
-  description: "Writing by Alexander Backfish.",
-};
+export default function BlogPage() {
+  const [posts, setPosts] = useState<BlogPost[]>([]);
+  const [loading, setLoading] = useState(true);
 
-export default async function BlogPage() {
-  const posts = await getBlogPosts();
+  useEffect(() => {
+    getBlogPosts().then((p) => {
+      setPosts(p);
+      setLoading(false);
+    });
+  }, []);
+
+  if (loading) {
+    return (
+      <>
+        <h1 className="text-[20px]">
+          <span className="text-[#666]">&gt;</span> blog
+        </h1>
+        <p className="mt-8 text-[#666]">loading...</p>
+      </>
+    );
+  }
 
   return (
     <>
@@ -16,9 +33,12 @@ export default async function BlogPage() {
         <span className="text-[#666]">&gt;</span> blog
       </h1>
 
-      <p className="mt-5 max-w-[620px]">
-        Thoughts, ideas, and technical writing.
-      </p>
+      <div className="mt-5 flex items-center justify-between max-w-[620px]">
+        <p>Thoughts, ideas, and technical writing.</p>
+        <Link href="/blog/new" className="text-[#87ff87]">
+          + new post
+        </Link>
+      </div>
 
       {posts.length > 0 ? (
         <table className="mt-8">
@@ -32,7 +52,7 @@ export default async function BlogPage() {
           <tbody>
             {posts.map((post) => (
               <tr key={post.id}>
-                <td className="text-[#666] whitespace-nowrap">
+                <td className="whitespace-nowrap text-[#666]">
                   {new Date(post.publishedAt).toLocaleDateString("en-US", {
                     year: "numeric",
                     month: "short",
@@ -40,7 +60,10 @@ export default async function BlogPage() {
                   })}
                 </td>
                 <td>
-                  <Link href={`/blog/${post.slug}`} className="text-[#87ff87]">
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="text-[#87ff87]"
+                  >
                     {post.title}
                   </Link>
                 </td>

@@ -76,6 +76,164 @@ tr:hover td {
   background-color: #222;
 }
 
+/* Form elements */
+input[type="text"],
+textarea {
+  display: block;
+  width: 100%;
+  background: #111;
+  border: 1px solid #87ff8755;
+  color: #ffd7af;
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 12px;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: #87ff87;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+input[type="checkbox"] {
+  accent-color: #87ff87;
+}
+
+button {
+  background: #111;
+  border: 1px solid #87ff8755;
+  color: #87ff87;
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #222;
+  border-color: #87ff87;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.danger {
+  color: #ff87af;
+}
+
+button.danger:hover {
+  border-color: #ff87af;
+}
+
+/* Markdown prose */
+.prose-terminal {
+  line-height: 1.75;
+}
+
+.prose-terminal h1 {
+  color: #87ff87;
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+
+.prose-terminal h2 {
+  color: #87ff87;
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 28px;
+  margin-bottom: 10px;
+}
+
+.prose-terminal h3 {
+  color: #87ff87;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+
+.prose-terminal p {
+  margin-bottom: 14px;
+}
+
+.prose-terminal strong {
+  font-weight: 700;
+  color: #ffd7af;
+}
+
+.prose-terminal a {
+  color: #5fffff;
+}
+
+.prose-terminal code:not(pre code) {
+  color: #ff87af;
+  background: #1a1a1a;
+  padding: 1px 5px;
+  border-radius: 2px;
+  font-size: 12px;
+}
+
+.prose-terminal pre {
+  background: #111;
+  border: 1px solid #87ff8755;
+  padding: 12px 16px;
+  overflow-x: auto;
+  margin: 16px 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.prose-terminal pre code {
+  background: none;
+  padding: 0;
+  color: #ffd7af;
+  font-size: 12px;
+}
+
+.prose-terminal ul,
+.prose-terminal ol {
+  margin-bottom: 14px;
+  padding-left: 24px;
+}
+
+.prose-terminal li {
+  margin-bottom: 4px;
+}
+
+.prose-terminal ul li::marker {
+  color: #87ff87;
+}
+
+.prose-terminal ol li::marker {
+  color: #87ff87;
+}
+
+.prose-terminal blockquote {
+  border-left: 2px solid #87ff8755;
+  padding-left: 16px;
+  color: #666;
+  margin: 16px 0;
+}
+
+.prose-terminal hr {
+  border: none;
+  border-top: 1px solid #87ff8755;
+  margin: 24px 0;
+}
+
+.prose-terminal img {
+  max-width: 100%;
+}
+
 /* Cursor blink */
 @keyframes cursor-blink {
   50% {

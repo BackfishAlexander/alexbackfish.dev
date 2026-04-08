@@ -1,15 +1,9 @@
 /**
- * Data access layer.
- *
- * All data fetching goes through these async functions. Currently they
- * return static data. To connect a database (Prisma, Drizzle, etc.):
- *
- * 1. Set up your ORM and database connection
- * 2. Replace the function bodies with database queries
- * 3. The typed interfaces stay the same — no component changes needed
+ * Static data — profile info that doesn't change at runtime.
+ * For dynamic content (projects, blog), see store.ts.
  */
 
-import type { Profile, Project, BlogPost } from "./types";
+import type { Profile } from "./types";
 
 export async function getProfile(): Promise<Profile> {
   return {
@@ -27,38 +21,4 @@ export async function getProfile(): Promise<Profile> {
     linkedinUrl: "https://www.linkedin.com/in/alexander-backfish/",
     githubUrl: "https://github.com/BackfishAlexander",
   };
-}
-
-export async function getProjects(): Promise<Project[]> {
-  // Replace with database query, e.g.:
-  // return db.project.findMany({ orderBy: { createdAt: 'desc' } });
-  return [];
-}
-
-export async function getFeaturedProjects(): Promise<Project[]> {
-  const projects = await getProjects();
-  return projects.filter((p) => p.featured);
-}
-
-export async function getProjectById(id: string): Promise<Project | null> {
-  const projects = await getProjects();
-  return projects.find((p) => p.id === id) ?? null;
-}
-
-export async function getBlogPosts(): Promise<BlogPost[]> {
-  // Replace with database query, e.g.:
-  // return db.blogPost.findMany({ where: { published: true }, orderBy: { publishedAt: 'desc' } });
-  return [];
-}
-
-export async function getRecentBlogPosts(limit: number = 3): Promise<BlogPost[]> {
-  const posts = await getBlogPosts();
-  return posts.slice(0, limit);
-}
-
-export async function getBlogPostBySlug(
-  slug: string,
-): Promise<BlogPost | null> {
-  const posts = await getBlogPosts();
-  return posts.find((p) => p.slug === slug) ?? null;
 }
