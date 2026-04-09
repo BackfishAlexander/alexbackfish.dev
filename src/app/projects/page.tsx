@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { getProjects } from "@/lib/store";
+import { useAdmin } from "@/components/AdminProvider";
 import type { Project } from "@/lib/types";
 
 export default function ProjectsPage() {
+  const { isAdmin } = useAdmin();
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -32,7 +35,14 @@ export default function ProjectsPage() {
         <span className="text-[#666]">&gt;</span> projects
       </h1>
 
-      <p className="mt-5 max-w-[620px]">Things I&apos;ve built.</p>
+      <div className="mt-5 flex items-center justify-between max-w-[620px]">
+        <p>Things I&apos;ve built.</p>
+        {isAdmin && (
+          <Link href="/projects/new" className="text-[#87ff87]">
+            + new project
+          </Link>
+        )}
+      </div>
 
       {projects.length > 0 ? (
         <table className="mt-8">
@@ -42,6 +52,7 @@ export default function ProjectsPage() {
               <th>description</th>
               <th>tech</th>
               <th>links</th>
+              {isAdmin && <th></th>}
             </tr>
           </thead>
           <tbody>
@@ -75,6 +86,16 @@ export default function ProjectsPage() {
                     </a>
                   )}
                 </td>
+                {isAdmin && (
+                  <td>
+                    <Link
+                      href={`/projects/${project.id}/edit`}
+                      className="text-[#666] hover:text-[#5fffff]"
+                    >
+                      edit
+                    </Link>
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>

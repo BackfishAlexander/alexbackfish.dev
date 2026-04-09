@@ -1,5 +1,6 @@
 import { getProfile } from "@/lib/data";
 import Terminal from "@/components/Terminal";
+import AdminGate from "@/components/AdminGate";
 
 export default async function Home() {
   const profile = await getProfile();
@@ -37,6 +38,7 @@ export default async function Home() {
       </div>
 
       <Terminal profile={profile} />
+      <AdminGate />
     </>
   );
 }

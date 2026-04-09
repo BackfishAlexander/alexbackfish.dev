@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useAdmin } from "./AdminProvider";
 
 export default function Nav() {
   const pathname = usePathname();
+  const { isAdmin, logout } = useAdmin();
 
   const linkClass = (href: string) => {
     const isActive =
@@ -34,6 +36,14 @@ export default function Nav() {
       >
         contact
       </a>
+      {isAdmin && (
+        <button
+          onClick={logout}
+          className="block px-3.5 py-3.5 text-[12px] text-[#87ff87] border-none transition-colors hover:bg-[#1a1a1a]"
+        >
+          logout
+        </button>
+      )}
     </nav>
   );
 }

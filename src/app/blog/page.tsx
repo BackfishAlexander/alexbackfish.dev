@@ -3,9 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { getBlogPosts } from "@/lib/store";
+import { useAdmin } from "@/components/AdminProvider";
 import type { BlogPost } from "@/lib/types";
 
 export default function BlogPage() {
+  const { isAdmin } = useAdmin();
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -35,9 +37,11 @@ export default function BlogPage() {
 
       <div className="mt-5 flex items-center justify-between max-w-[620px]">
         <p>Thoughts, ideas, and technical writing.</p>
-        <Link href="/blog/new" className="text-[#87ff87]">
-          + new post
-        </Link>
+        {isAdmin && (
+          <Link href="/blog/new" className="text-[#87ff87]">
+            + new post
+          </Link>
+        )}
       </div>
 
       {posts.length > 0 ? (

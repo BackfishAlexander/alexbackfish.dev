@@ -5,9 +5,11 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import { getBlogPostBySlug } from "@/lib/store";
 import Markdown from "@/components/Markdown";
+import { useAdmin } from "@/components/AdminProvider";
 import type { BlogPost } from "@/lib/types";
 
 export default function BlogPostPage() {
+  const { isAdmin } = useAdmin();
   const { slug } = useParams<{ slug: string }>();
   const [post, setPost] = useState<BlogPost | null>(null);
   const [loading, setLoading] = useState(true);
@@ -76,9 +78,11 @@ export default function BlogPostPage() {
 
       <div className="mt-8 flex gap-4">
         <Link href="/blog">&larr; back to blog</Link>
-        <Link href={`/blog/${post.slug}/edit`} className="text-[#666] hover:text-[#5fffff]">
-          edit
-        </Link>
+        {isAdmin && (
+          <Link href={`/blog/${post.slug}/edit`} className="text-[#666] hover:text-[#5fffff]">
+            edit
+          </Link>
+        )}
       </div>
     </article>
   );
